@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Эксперименты с формами и JSON</title>
+    <link rel="stylesheet" href="../styles.css">
+    <script type="module" src="./forms-storage.js"></script>
+</head>
+<body>
+    <main class="page">
+        <h1>Эксперименты с формой и JSON</h1>
+
+        <p><a href="../">Назад к приложению</a></p>
+
+        <section class="panel">
+            <form id="experiment-form">
+                <label>
+                    Название
+                    <input name="title" required maxlength="100">
+                </label>
+
+                <label>
+                    ID
+                    <input name="id" type="number" min="1" required>
+                </label>
+
+                <button>Отправить</button>
+            </form>
+
+            <pre id="log" aria-live="polite"></pre>
+        </section>
+    </main>
+</body>
+</html>

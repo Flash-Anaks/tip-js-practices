@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>ПР6 — Браузерное приложение с API</title><link rel="icon" href="data:,">
+        <link rel="stylesheet" href="./styles.css">
+        <script type="module" src="./src/main.js"></script>
+    </head>
+<body>
+    <main class="page">
+        <header class="page-header">
+            <p class="eyebrow">Технологии индустриального программирования / ПР6</p>
+            <h1>Мои задачи</h1>
+            <p>Браузерный интерфейс работает с задачами через HTTP API. Сервер является источником данных.</p>
+            <nav class="page-links">
+                <a href="./">Общий набор</a>
+                <a href="./?dataset=variant">Индивидуальный вариант №2</a>
+                <a href="./checks.html">Браузерные проверки</a>
+            </nav>
+            <p class="muted">API: <code id="api-address">не подключён</code></p>
+        </header>
+        <section class="panel">
+            <h2 id="form-heading">Создание задачи</h2>
+            <form id="task-form" novalidate>
+                <div class="form-grid">
+                    <label for="task-title">Название<input id="task-title" name="title" type="text" maxlength="100" required>
+                        <span class="field-error" data-error-for="title"></span>
+                    </label>
+                    <label for="task-priority">Приоритет<select id="task-priority" name="priority">
+                        <option value="low">Низкий</option>
+                        <option value="medium" selected>Средний</option>
+                        <option value="high">Высокий</option></select>
+                        <span class="field-error" data-error-for="priority"></span>
+                    </label>
+                    <label for="task-category">Категория<select id="task-category" name="categoryId" required>
+                        <option value="">Загрузка категорий…</option></select>
+                        <span class="field-error" data-error-for="categoryId"></span>
+                    </label>
+                </div>
+                <div class="task-actions">
+                    <button id="form-submit" type="submit">Добавить задачу</button>
+                    <button id="form-cancel" type="button" hidden>Отмена</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="panel">
+            <h2>Фильтры</h2>
+            <form id="filters-form" class="filters-form">
+                <label>Статус<select name="completed">
+                    <option value="">Все</option>
+                    <option value="false">В работе</option>
+                    <option value="true">Выполненные</option></select>
+                </label>
+                <label>Приоритет<select name="priority">
+                    <option value="">Любой</option>
+                    <option value="low">Низкий</option>
+                    <option value="medium">Средний</option>
+                    <option value="high">Высокий</option></select>
+                </label>
+                <label>Категория<select id="filter-category" name="categoryId">
+                    <option value="">Все категории</option></select>
+                </label>
+                <label>Поиск<input name="q" type="search" placeholder="Название задачи">
+                </label>
+                <button type="submit">Применить фильтры</button>
+            </form>
+        </section>
+
+        <section class="panel">
+            <div class="list-heading">
+                <h2>Список задач</h2>
+                <button id="reset-data" class="secondary" type="button">Сбросить учебные данные</button>
+            </div>
+
+            <p id="list-state" role="status" aria-live="polite" data-state="loading">Подключение к API…</p>
+            <p id="operation-message" class="operation-message" role="status" aria-live="polite"></p>
+            <button id="retry-load" type="button" hidden>Повторить загрузку</button>
+            <ul id="task-list" class="task-list" aria-label="Задачи" aria-busy="true"></ul>
+        </section>
+
+    </main>
+</body>
+</html>

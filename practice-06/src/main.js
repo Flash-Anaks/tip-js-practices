@@ -1,0 +1,17 @@
+import { createApiClient } from "./api-client.js";
+import { createTaskApi } from "./task-api.js";
+import { createAppController } from "./app-controller.js";
+import { createDomApp } from "./dom-app.js";
+import { variantNumber, FILTERS_BY_VARIANT } from "./variant.js";
+const params = new URLSearchParams(location.search);
+const apiUrl = params.get("api") || "http://127.0.0.1:5505/api";
+const isVariant = params.get("dataset") === "variant";
+const api = createTaskApi(createApiClient({ baseUrl: apiUrl }));
+let controllerRef = null;
+const proxy = new Proxy({}, { get(_target, property) { return (...args) => controllerRef[property](...args); } });
+const adapter = createDomApp(proxy);
+controllerRef = createAppController({ api, view: adapter.view });
+adapter.view.setApiAddress(apiUrl);
+const initialFilters = isVariant ? FILTERS_BY_VARIANT[variantNumber] : {};
+window.practice06 = { controller: controllerRef, ready: controllerRef.start(initialFilters), destroy: () => controllerRef.destroy() };
+window.addEventListener("pagehide", () => controllerRef.destroy(), { once: true });
