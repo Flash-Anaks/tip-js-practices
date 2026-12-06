@@ -1,0 +1,17 @@
+{
+  "name": "tip-practice-08",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "api": "node api/server.mjs",
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "check:api": "node checks/api-server.checks.js",
+    "test": "npm run check:api"
+  },
+  "dependencies": { "react": "19.3.0", "react-dom": "19.3.0" },
+  "devDependencies": { "@vitejs/plugin-react": "5.2.0", "vite": "7.3.6" }
+}
